@@ -1,0 +1,57 @@
+asyncapi: 3.0.0
+info:
+  title: Heartbeat Service
+  version: 1.0.0
+  description: Microservicio encargado de procesar peticiones financieras y emitir confirmaciones asíncronas vía Kafka.
+
+servers:
+  local:
+    host: localhost:9092
+    protocol: kafka
+    description: Broker de Kafka local de desarrollo.
+
+# --- CANALES (Donde la aplicación "vive") ---
+channels:
+  requestChannel:
+    $ref: '#/components/channels/requestChannel'
+  responseChannel:
+    $ref: '#/components/channels/responseChannel'
+
+# --- OPERACIONES (Qué hace la aplicación) ---
+operations:
+  receiveUserRequest:
+    action: receive
+    channel:
+      $ref: '#/channels/requestChannel'
+    summary: Operación para recibir peticiones desde el Financial Gateway.
+
+  sendUserResponse:
+    action: send
+    channel:
+      $ref: '#/channels/responseChannel'
+    summary: Operación para enviar la confirmación del procesamiento al Gateway.
+
+# --- COMPONENTES (La biblioteca de piezas reutilizables) ---
+components:
+  channels:
+    requestChannel:
+      address: usuarios-request-topic
+      messages:
+        peticion:
+          $ref: '#/components/messages/UserRequest'
+
+    responseChannel:
+      address: usuarios-response-topic
+      messages:
+        respuesta:
+          $ref: '#/components/messages/UserResponse'
+
+  messages:
+    UserRequest:
+      payload:
+        schemaFormat: 'application/vnd.apache.avro;version=1.9.0'
+        schema: { $ref: './src/main/avro/user-request.avsc' }
+    UserResponse:
+      payload:
+        schemaFormat: 'application/vnd.apache.avro;version=1.9.0'
+        schema: { $ref: './src/main/avro/user-response.avsc' }

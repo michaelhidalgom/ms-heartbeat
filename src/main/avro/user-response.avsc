@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "UserResponse",
+  "namespace": "com.bcp.model",
+  "fields": [
+    {"name": "id", "type": "int"},
+    {"name": "nombre", "type": "string"},
+    {"name": "email", "type": "string"},
+    {"name": "correlationId", "type": "string"},
+    {"name": "status", "type": "string"},
+    {"name": "processedAt", "type": "string"}
+  ]
+}
